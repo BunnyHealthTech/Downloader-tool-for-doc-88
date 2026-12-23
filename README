@@ -1,0 +1,40 @@
+# Doc88 Downloader
+
+Herramienta para descargar documentos de [doc88.com](https://www.doc88.com) como imágenes y convertirlos a PDF.
+
+> **Aviso**: Úsalo solo con documentos a los que tengas derecho de acceso. Respeta los términos de uso del sitio.
+
+## Versiones disponibles
+
+### Interfaz gráfica (recomendada)
+- **Windows**: Descargar el `.exe` portable desde [Releases](https://github.com/TU_USUARIO/doc88-downloader/releases)
+- **Linux**: Descargar el `.AppImage` desde [Releases](https://github.com/TU_USUARIO/doc88-downloader/releases)
+
+### Terminal (Node.js)
+Ver carpeta [`terminal/`](./terminal)
+
+## Cómo usar la versión gráfica
+
+1. Abre Chrome/Chromium con el puerto de depuración (el ejecutable tiene un botón para esto).
+2. Abre el documento en doc88.com y resuelve el captcha si aparece.
+3. En el programa, elige la carpeta de destino (opcional) y presiona **Iniciar descarga**.
+
+Se generan dos archivos:
+- `.zip` con las imágenes
+- `.pdf` con las páginas
+
+## Compilar desde el código
+
+### Versión gráfica (Electron)
+```bash
+cd electron
+npm install
+# Windows
+npx electron-builder --win portable
+# Linux
+npx electron-builder --linux AppImage
+
+## Licencia
+
+Este proyecto está bajo la licencia **Unlicense**.  
+Puedes usarlo, modificarlo y distribuirlo libremente, sin necesidad de dar crédito.

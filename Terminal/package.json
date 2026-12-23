@@ -1,0 +1,9 @@
+{
+  "name": "doc88-terminal",
+  "version": "1.0.0",
+  "dependencies": {
+    "puppeteer": "19.11.1",
+    "jszip": "^3.10.1",
+    "pdf-lib": "^1.17.1"
+  }
+}

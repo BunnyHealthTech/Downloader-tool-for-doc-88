@@ -1,0 +1,23 @@
+{
+  "name": "doc88-downloader",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "build": {
+    "asar": false,
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "dependencies": {
+    "puppeteer": "19.11.1",
+    "jszip": "^3.10.1",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  }
+}

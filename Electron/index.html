@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Doc88 Downloader</title>
+<style>
+body { font-family: sans-serif; background:#f5f7fa; margin:0; padding:20px; }
+.container { max-width:420px; margin:0 auto; background:white; padding:20px; border-radius:10px; }
+h2 { text-align:center; margin-top:0; }
+button { width:100%; padding:12px; margin:8px 0; border:none; border-radius:6px; cursor:pointer; font-size:15px; }
+#openChrome { background:#4285f4; color:white; }
+#selectFolder { background:#eee; }
+#startBtn { background:#34a853; color:white; font-weight:bold; }
+#status { margin-top:15px; padding:10px; border-radius:6px; text-align:center; }
+.success { background:#e6f4ea; color:#137333; }
+.error { background:#fce8e6; color:#c5221f; }
+.info { background:#e8f0fe; color:#1967d2; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Doc88 Downloader</h2>
+  <button id="openChrome">Abrir Chrome (puerto 9222)</button>
+  <button id="selectFolder">Elegir carpeta de descarga</button>
+  <div id="folderPath" style="font-size:12px;color:#666;margin:5px 0;">Por defecto: ~/Descargas/doc88-descargas</div>
+  <button id="startBtn">Iniciar descarga</button>
+  <div id="status"></div>
+</div>
+<script>
+const { ipcRenderer } = require('electron');
+document.getElementById('openChrome').onclick = () => {
+  ipcRenderer.invoke('open-chrome');
+  setStatus('Chrome abierto. Abre el documento.', 'info');
+};
+document.getElementById('selectFolder').onclick = async () => {
+  const f = await ipcRenderer.invoke('select-folder');
+  if (f) document.getElementById('folderPath').innerText = f;
+};
+document.getElementById('startBtn').onclick = async () => {
+  setStatus('Descargando...', 'info');
+  const r = await ipcRenderer.invoke('start-download');
+  setStatus(r.message, r.success ? 'success' : 'error');
+};
+function setStatus(m, t) {
+  const e = document.getElementById('status');
+  e.innerText = m;
+  e.className = t || '';
+}
+</script>
+</body>
+</html>
